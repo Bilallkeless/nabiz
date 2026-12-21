@@ -1,0 +1,36 @@
+import { TaskCard } from "@/components/TaskCard";
+
+// Şimdilik örnek veri. Faz 3'te veritabanından gelecek.
+const tasks = [
+  {
+    id: 1,
+    title: "Ana sayfa tasarımı",
+    assignee: "Bilal",
+    dueDate: "22.12.2026",
+  },
+  { id: 2, title: "İletişim formu API'si", assignee: "Bilal" },
+  {
+    id: 3,
+    title: "Hız optimizasyonu",
+    assignee: "Bilal",
+    dueDate: "30.12.2026",
+  },
+];
+
+export default function MyTasksPage() {
+  return (
+    <main className="mx-auto w-full max-w-2xl p-8">
+      <h1 className="mb-6 text-2xl font-bold">Görevlerim</h1>
+      <div className="flex flex-col gap-4">
+        {tasks.map((task) => (
+          <TaskCard
+            key={task.id}
+            title={task.title}
+            assignee={task.assignee}
+            dueDate={task.dueDate}
+          />
+        ))}
+      </div>
+    </main>
+  );
+}
