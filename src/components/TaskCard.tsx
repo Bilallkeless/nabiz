@@ -1,19 +1,24 @@
 type TaskCardProps = {
   title: string;
-  assignee: string;
+  projectName?: string;
+  assignee?: string;
   dueDate?: string;
 };
 
 export function TaskCard({
   title,
+  projectName,
   assignee,
-  dueDate = "belirtilmemiş",
+  dueDate,
 }: TaskCardProps) {
   return (
     <div className="rounded-lg border border-zinc-200 p-4">
       <h3 className="font-semibold">{title}</h3>
-      <p className="text-sm text-zinc-600">Sorumlu: {assignee}</p>
-      <p className="text-sm text-zinc-500">Son tarih: {dueDate}</p>
+      {projectName && (
+        <p className="text-sm text-zinc-600">Proje: {projectName}</p>
+      )}
+      {assignee && <p className="text-sm text-zinc-600">Sorumlu: {assignee}</p>}
+      {dueDate && <p className="text-sm text-zinc-500">Son tarih: {dueDate}</p>}
     </div>
   );
 }
