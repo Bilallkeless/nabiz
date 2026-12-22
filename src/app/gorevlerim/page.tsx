@@ -5,14 +5,14 @@ const tasks = [
   {
     id: 1,
     title: "Ana sayfa tasarımı",
-    assignee: "Bilal",
+    projectName: "Sulax web sitesi",
     dueDate: "22.12.2026",
   },
-  { id: 2, title: "İletişim formu API'si", assignee: "Bilal" },
+  { id: 2, title: "İletişim formu API'si", projectName: "Okito" },
   {
     id: 3,
     title: "Hız optimizasyonu",
-    assignee: "Bilal",
+    projectName: "Sulax web sitesi",
     dueDate: "30.12.2026",
   },
 ];
@@ -26,7 +26,7 @@ export default function MyTasksPage() {
           <TaskCard
             key={task.id}
             title={task.title}
-            assignee={task.assignee}
+            projectName={task.projectName}
             dueDate={task.dueDate}
           />
         ))}
