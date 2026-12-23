@@ -7,13 +7,20 @@ const tasks = [
     title: "Ana sayfa tasarımı",
     projectName: "Sulax web sitesi",
     dueDate: "22.12.2026",
+    status: "yapılıyor",
   },
-  { id: 2, title: "İletişim formu API'si", projectName: "Okito" },
+  {
+    id: 2,
+    title: "İletişim formu API'si",
+    projectName: "Okito",
+    status: "bekliyor",
+  },
   {
     id: 3,
     title: "Hız optimizasyonu",
     projectName: "Sulax web sitesi",
     dueDate: "30.12.2026",
+    status: "tamamlandı",
   },
 ];
 
@@ -28,6 +35,7 @@ export default function MyTasksPage() {
             title={task.title}
             projectName={task.projectName}
             dueDate={task.dueDate}
+            status={task.status}
           />
         ))}
       </div>
