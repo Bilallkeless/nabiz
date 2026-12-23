@@ -1,8 +1,11 @@
+import { TaskStatus } from "@/components/TaskStatus";
+
 type TaskCardProps = {
   title: string;
   projectName?: string;
   assignee?: string;
   dueDate?: string;
+  status: string;
 };
 
 export function TaskCard({
@@ -10,6 +13,7 @@ export function TaskCard({
   projectName,
   assignee,
   dueDate,
+  status,
 }: TaskCardProps) {
   return (
     <div className="rounded-lg border border-zinc-200 p-4">
@@ -19,6 +23,7 @@ export function TaskCard({
       )}
       {assignee && <p className="text-sm text-zinc-600">Sorumlu: {assignee}</p>}
       {dueDate && <p className="text-sm text-zinc-500">Son tarih: {dueDate}</p>}
+      <TaskStatus initialStatus={status} />
     </div>
   );
 }
