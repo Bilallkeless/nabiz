@@ -1,21 +1,16 @@
-"use client";
-
-import { useState } from "react";
-
 type TaskStatusProps = {
-  initialStatus: string;
+  status: string;
+  onStatusChange: (newStatus: string) => void;
 };
 
-export function TaskStatus({ initialStatus }: TaskStatusProps) {
-  const [status, setStatus] = useState(initialStatus);
-
+export function TaskStatus({ status, onStatusChange }: TaskStatusProps) {
   return (
     <label className="mt-3 flex items-center gap-3 text-sm">
       Durum:
       <select
         className="rounded border px-2 py-1 text-sm"
         value={status}
-        onChange={(event) => setStatus(event.target.value)}
+        onChange={(event) => onStatusChange(event.target.value)}
       >
         <option value="bekliyor">Bekliyor</option>
         <option value="yapılıyor">Yapılıyor</option>

@@ -1,4 +1,4 @@
-import { TaskCard } from "@/components/TaskCard";
+import { TaskList } from "@/components/TaskList";
 
 // Şimdilik örnek veri. Faz 3'te veritabanından gelecek.
 const tasks = [
@@ -28,17 +28,7 @@ export default function MyTasksPage() {
   return (
     <main className="mx-auto w-full max-w-2xl p-8">
       <h1 className="mb-6 text-2xl font-bold">Görevlerim</h1>
-      <div className="flex flex-col gap-4">
-        {tasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            title={task.title}
-            projectName={task.projectName}
-            dueDate={task.dueDate}
-            status={task.status}
-          />
-        ))}
-      </div>
+      <TaskList initialTasks={tasks} />
     </main>
   );
 }
