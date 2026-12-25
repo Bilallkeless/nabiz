@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { TaskCard } from "@/components/TaskCard";
+import { AddTaskForm } from "@/components/AddTaskForm";
 
 export type Task = {
   id: number;
@@ -26,10 +27,15 @@ export function TaskList({ initialTasks }: TaskListProps) {
     );
   }
 
+  function addTask(title: string) {
+    setTasks([...tasks, { id: Date.now(), title: title, status: "bekliyor" }]);
+  }
+
   const doneCount = tasks.filter((task) => task.status === "tamamlandı").length;
 
   return (
     <>
+      <AddTaskForm onAdd={addTask} />
       <p className="mb-4 text-sm text-zinc-600">
         Tamamlanan: {doneCount} / {tasks.length}
       </p>
