@@ -1,5 +1,4 @@
 import { TaskList } from "@/components/TaskList";
-import Link from "next/link";
 
 // Şimdilik örnek veri. Faz 3'te veritabanından gelecek.
 const tasks = [
@@ -28,9 +27,6 @@ const tasks = [
 export default function MyTasksPage() {
   return (
     <main className="mx-auto w-full max-w-2xl p-8">
-      <Link href="/projeler" className="text-sm text-blue-600 underline">
-        Projeler
-      </Link>
       <h1 className="mb-6 text-2xl font-bold">Görevlerim</h1>
       <TaskList initialTasks={tasks} />
     </main>
