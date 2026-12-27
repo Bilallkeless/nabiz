@@ -1,6 +1,8 @@
+import { Status } from "@/components/TaskList";
+
 type TaskStatusProps = {
-  status: string;
-  onStatusChange: (newStatus: string) => void;
+  status: Status;
+  onStatusChange: (newStatus: Status) => void;
 };
 
 export function TaskStatus({ status, onStatusChange }: TaskStatusProps) {
@@ -10,7 +12,7 @@ export function TaskStatus({ status, onStatusChange }: TaskStatusProps) {
       <select
         className="rounded border px-2 py-1 text-sm"
         value={status}
-        onChange={(event) => onStatusChange(event.target.value)}
+        onChange={(event) => onStatusChange(event.target.value as Status)}
       >
         <option value="bekliyor">Bekliyor</option>
         <option value="yapılıyor">Yapılıyor</option>
