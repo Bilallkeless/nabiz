@@ -4,12 +4,14 @@ import { useState } from "react";
 import { TaskCard } from "@/components/TaskCard";
 import { AddTaskForm } from "@/components/AddTaskForm";
 
+export type Status = "bekliyor" | "yapılıyor" | "tamamlandı";
+
 export type Task = {
   id: number;
   title: string;
   projectName?: string;
   dueDate?: string;
-  status: string;
+  status: Status;
 };
 
 type TaskListProps = {
@@ -19,7 +21,7 @@ type TaskListProps = {
 export function TaskList({ initialTasks }: TaskListProps) {
   const [tasks, setTasks] = useState(initialTasks);
 
-  function changeStatus(id: number, newStatus: string) {
+  function changeStatus(id: number, newStatus: Status) {
     setTasks(
       tasks.map((task) =>
         task.id === id ? { ...task, status: newStatus } : task,

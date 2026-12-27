@@ -1,7 +1,7 @@
-import { TaskList } from "@/components/TaskList";
+import { TaskList, Task } from "@/components/TaskList";
 
 // Şimdilik örnek veri. Faz 3'te veritabanından gelecek.
-const tasks = [
+const tasks: Task[] = [
   {
     id: 1,
     title: "Ana sayfa tasarımı",

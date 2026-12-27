@@ -1,12 +1,13 @@
 import { TaskStatus } from "@/components/TaskStatus";
+import { Status } from "@/components/TaskList";
 
 type TaskCardProps = {
   title: string;
   projectName?: string;
   assignee?: string;
   dueDate?: string;
-  status: string;
-  onStatusChange: (newStatus: string) => void;
+  status: Status;
+  onStatusChange: (newStatus: Status) => void;
 };
 
 export function TaskCard({
