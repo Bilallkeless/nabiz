@@ -1,5 +1,7 @@
 import { TaskList, Task } from "@/components/TaskList";
 
+export const metadata = { title: "Görevlerim · Nabız" };
+
 // Şimdilik örnek veri. Faz 3'te veritabanından gelecek.
 const tasks: Task[] = [
   {
