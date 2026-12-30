@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { TaskCard } from "@/components/TaskCard";
 import { AddTaskForm } from "@/components/AddTaskForm";
 
@@ -34,6 +34,22 @@ export function TaskList({ initialTasks }: TaskListProps) {
   }
 
   const doneCount = tasks.filter((task) => task.status === "tamamlandı").length;
+
+  const hasChanges = tasks !== initialTasks;
+  useEffect(() => {
+    if (!hasChanges) {
+      return;
+    }
+
+    function handleBeforeUnload(event: BeforeUnloadEvent) {
+      event.preventDefault();
+    }
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [hasChanges]);
 
   return (
     <>
